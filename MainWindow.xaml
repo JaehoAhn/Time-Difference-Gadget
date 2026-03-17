@@ -1,0 +1,133 @@
+<Window x:Class="DesktopGadget.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="DesktopGadget"
+        Width="600" Height="130"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="False"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        PreviewMouseDown="Window_PreviewMouseDown">
+
+    <Border Background="#CC1E1E2E"
+            CornerRadius="12"
+            ClipToBounds="True"
+            MouseLeftButtonDown="Border_MouseLeftButtonDown">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="28"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- 헤더 -->
+            <Grid Grid.Row="0" Background="#22222F">
+                <TextBlock Text="🕐 Time Difference"
+                           Foreground="#AAAACC" FontSize="11"
+                           VerticalAlignment="Center" Margin="12,0,0,0"/>
+                <Button Content="✕"
+                        HorizontalAlignment="Right" VerticalAlignment="Center"
+                        Margin="0,0,8,0" Width="16" Height="16" FontSize="9"
+                        Foreground="#AAAACC" Background="Transparent"
+                        BorderThickness="0" Cursor="Hand"
+                        Click="CloseButton_Click"/>
+            </Grid>
+
+            <!-- 본문: 3열 -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="1"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="1"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- 구분선 -->
+                <Rectangle Grid.Column="1" Fill="#444466"/>
+                <Rectangle Grid.Column="3" Fill="#444466"/>
+
+                <!-- 로컬 시계 -->
+                <StackPanel Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock x:Name="LocalCityText"
+                               Text="📍 Seoul"
+                               Foreground="#CCCCFF" FontSize="11"
+                               HorizontalAlignment="Center" Margin="0,4,0,2"/>
+                    <TextBlock x:Name="LocalTimeText"
+                               Text="00 : 00 : 00"
+                               Foreground="White" FontSize="22" FontWeight="Bold"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="LocalDateText"
+                               Text="2026-03-18"
+                               Foreground="#666688" FontSize="10"
+                               HorizontalAlignment="Center" Margin="0,2,0,6"/>
+                </StackPanel>
+
+                <!-- 지역 1 검색 -->
+                <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <Grid Width="160" Margin="0,4,0,2">
+                        <TextBox x:Name="Region1SearchBox"
+                                 Background="#2A2A3E" Foreground="White"
+                                 CaretBrush="White" BorderBrush="#555577"
+                                 FontSize="11" Padding="4,3"
+                                 TextChanged="Region1Search_TextChanged"
+                                 PreviewKeyDown="Region1Search_PreviewKeyDown"/>
+                        <Popup x:Name="Region1Popup"
+                               PlacementTarget="{Binding ElementName=Region1SearchBox}"
+                               Placement="Bottom"
+                               StaysOpen="True"
+                               Width="160">
+                            <Border Background="#2A2A3E" BorderBrush="#555577" BorderThickness="1">
+                                <ListBox x:Name="Region1ListBox"
+                                         Background="Transparent" Foreground="White"
+                                         BorderThickness="0" MaxHeight="180" FontSize="11"
+                                         PreviewMouseLeftButtonDown="Region1List_MouseDown"/>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <TextBlock x:Name="Region1TimeText"
+                               Text="00 : 00 : 00"
+                               Foreground="#A0C4FF" FontSize="22" FontWeight="Bold"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="Region1DateText"
+                               Text="2026-03-18"
+                               Foreground="#666688" FontSize="10"
+                               HorizontalAlignment="Center" Margin="0,2,0,6"/>
+                </StackPanel>
+
+                <!-- 지역 2 검색 -->
+                <StackPanel Grid.Column="4" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <Grid Width="160" Margin="0,4,0,2">
+                        <TextBox x:Name="Region2SearchBox"
+                                 Background="#2A2A3E" Foreground="White"
+                                 CaretBrush="White" BorderBrush="#555577"
+                                 FontSize="11" Padding="4,3"
+                                 TextChanged="Region2Search_TextChanged"
+                                 PreviewKeyDown="Region2Search_PreviewKeyDown"/>
+                        <Popup x:Name="Region2Popup"
+                               PlacementTarget="{Binding ElementName=Region2SearchBox}"
+                               Placement="Bottom"
+                               StaysOpen="True"
+                               Width="160">
+                            <Border Background="#2A2A3E" BorderBrush="#555577" BorderThickness="1">
+                                <ListBox x:Name="Region2ListBox"
+                                         Background="Transparent" Foreground="White"
+                                         BorderThickness="0" MaxHeight="180" FontSize="11"
+                                         PreviewMouseLeftButtonDown="Region2List_MouseDown"/>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <TextBlock x:Name="Region2TimeText"
+                               Text="00 : 00 : 00"
+                               Foreground="#A0C4FF" FontSize="22" FontWeight="Bold"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="Region2DateText"
+                               Text="2026-03-18"
+                               Foreground="#666688" FontSize="10"
+                               HorizontalAlignment="Center" Margin="0,2,0,6"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
